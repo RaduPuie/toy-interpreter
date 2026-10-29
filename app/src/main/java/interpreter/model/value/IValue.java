@@ -1,4 +1,6 @@
 package interpreter.model.value;
+import interpreter.model.type.IType;
 
-public class IValue {
+public interface IValue {
+    IType getType();
 }
