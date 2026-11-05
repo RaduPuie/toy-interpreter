@@ -1,2 +1,2 @@
 rootProject.name = "toy-interpreter"
-include(":app")
+include("app")
