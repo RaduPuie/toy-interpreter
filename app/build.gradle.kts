@@ -1,10 +1,5 @@
 plugins {
     java
-    application
-}
-
-application {
-    mainClass.set("interpreter.Main")
 }
 
 repositories {
@@ -12,14 +7,15 @@ repositories {
 }
 
 dependencies {
-    testImplementation("org.junit.jupiter:junit-jupiter:5.10.2")
-    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+    testImplementation("org.junit.jupiter:junit-jupiter-api:5.10.0")
+    testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:5.10.0")
 }
 
-tasks.named<Test>("test") {
+tasks.withType<Test> {
     useJUnitPlatform()
 }
 
-tasks.named<JavaExec>("run") {
+tasks.withType<JavaExec> {
     standardInput = System.`in`
+    workingDir = rootDir
 }

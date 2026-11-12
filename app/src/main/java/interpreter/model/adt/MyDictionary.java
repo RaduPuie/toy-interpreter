@@ -20,4 +20,12 @@ public class MyDictionary<K, V> implements IDictionary<K, V> {
     }
 
     @Override public String toString() { return map.toString(); }
+
+    @Override
+    public void remove(K key) throws interpreter.exceptions.ADTException {
+        if (!map.containsKey(key)) {
+            throw new interpreter.exceptions.ADTException("Key not found");
+        }
+        map.remove(key);
+    }
 }

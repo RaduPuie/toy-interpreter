@@ -28,12 +28,13 @@ public class Controller {
         }
     }
 
-    public void allStep() throws MyException {
-        PrgState prg = repo.getCrtPrg();
-        display(prg);
-        while (!prg.getExeStack().isEmpty()) {
-            oneStep(prg);
-            display(prg);
+    public void allStep() throws interpreter.exceptions.MyException {
+        interpreter.model.PrgState state = repo.getCrtPrg();
+        repo.logPrgStateExec(state);
+
+        while (!state.getExeStack().isEmpty()) {
+            oneStep(state);
+            repo.logPrgStateExec(state);
         }
     }
 }
