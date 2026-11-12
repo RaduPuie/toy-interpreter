@@ -18,7 +18,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class ControllerTest {
 
     private static PrgState run(IStmt program) throws MyException {
-        // Am adăugat al 4-lea parametru: new MyDictionary<>() pentru FileTable
         PrgState state = new PrgState(
                 new MyStack<>(),
                 new MyDictionary<>(),
@@ -27,7 +26,6 @@ class ControllerTest {
                 program
         );
 
-        // Am adăugat "test_log.txt" necesar noului Repository
         IRepository repo = new Repository(state, "test_log.txt");
         Controller controller = new Controller(repo);
 
@@ -39,7 +37,6 @@ class ControllerTest {
     void example2PrintsEighteen() throws MyException {
         PrgState state = run(Examples.EX2);
         assertTrue(state.getExeStack().isEmpty());
-        // Verificăm dacă rezultatul afișat este 18
         assertEquals(new IntValue(18), state.getOut().get(0));
     }
 }

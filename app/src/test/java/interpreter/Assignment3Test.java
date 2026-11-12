@@ -6,38 +6,61 @@ import interpreter.model.PrgState;
 import interpreter.model.adt.MyDictionary;
 import interpreter.model.adt.MyList;
 import interpreter.model.adt.MyStack;
-import interpreter.model.stmt.IStmt;
-import interpreter.model.stmt.NopStmt;
+import interpreter.model.exp.RelationalExp;
+import interpreter.model.exp.Relop; // NOU: Importul pentru enumerarea Relop
+import interpreter.model.exp.ValueExp;
+import interpreter.model.exp.VarExp;
+import interpreter.model.stmt.*;
+import interpreter.model.type.IntType;
+import interpreter.model.type.StringType;
+import interpreter.model.value.BoolValue;
+import interpreter.model.value.IntValue;
+import interpreter.model.value.StringValue;
 import interpreter.repository.IRepository;
 import interpreter.repository.Repository;
 import org.junit.jupiter.api.Test;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class Assignment3Test {
 
     @Test
-    void testProgramStateInitializationAndExecution() throws MyException {
-        // Folosim un program de bază (NopStmt - No Operation) pentru a valida arhitectura
-        IStmt program = new NopStmt();
+    void testRelationalExpression() throws MyException {
+        RelationalExp exp = new RelationalExp(
+                Relop.LESS,
+                new ValueExp(new IntValue(3)),
+                new ValueExp(new IntValue(5))
+        );
 
-        // Inițializăm starea programului cu toți cei 4 parametri (inclusiv noul FileTable din Tema 3)
+        MyDictionary<String, interpreter.model.value.IValue> symTable = new MyDictionary<>();
+
+        assertEquals(new BoolValue(true), exp.eval(symTable));
+    }
+
+    @Test
+    void testFileStatements() throws MyException {
+        IStmt program = new CompStmt(new VarDeclStmt("varf", new StringType()),
+                new CompStmt(new AssignStmt("varf", new ValueExp(new StringValue("test.in"))),
+                        new CompStmt(new OpenRFileStmt(new VarExp("varf")),
+                                new CompStmt(new VarDeclStmt("varc", new IntType()),
+                                        new CompStmt(new ReadFileStmt(new VarExp("varf"), "varc"),
+                                                new CloseRFileStmt(new VarExp("varf")))))));
+
         PrgState state = new PrgState(
                 new MyStack<>(),
                 new MyDictionary<>(),
                 new MyList<>(),
-                new MyDictionary<>(), // NOU: Tabela de fișiere adăugată pentru Tema 3
+                new MyDictionary<>(),
                 program
         );
 
-        // Inițializăm repository-ul cu un fișier temporar de log
-        IRepository repo = new Repository(state, "test_log_assignment3.txt");
-
-        // Inițializăm controller-ul și rulăm toți pașii
+        IRepository repo = new Repository(state, "test_log_file_stmt.txt");
         Controller controller = new Controller(repo);
+
         controller.allStep();
 
-        // Dacă execuția s-a terminat cu succes, stiva de instrucțiuni trebuie să fie goală
-        assertTrue(state.getExeStack().isEmpty(), "Stiva de execuție trebuie să fie goală la final!");
+        assertTrue(state.getExeStack().isEmpty());
+        assertTrue(state.getSymTable().isDefined("varc"));
     }
 }

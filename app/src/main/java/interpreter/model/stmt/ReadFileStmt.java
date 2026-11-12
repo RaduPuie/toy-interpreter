@@ -24,7 +24,6 @@ public record ReadFileStmt(IExp exp, String varName) implements IStmt {
 
         IValue val = exp.eval(state.getSymTable());
 
-        // Verificăm și extragem valoarea corect
         if (!(val instanceof StringValue stringVal)) {
             throw new StatementException("File name must be string");
         }

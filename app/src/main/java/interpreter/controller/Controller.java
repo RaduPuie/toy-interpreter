@@ -9,13 +9,11 @@ public class Controller {
     private IRepository repo;
     private boolean displayFlag;
 
-    // Constructorul 1 (pentru teste)
     public Controller(IRepository repo) {
         this.repo = repo;
         this.displayFlag = false;
     }
 
-    // Constructorul 2 (pentru Main.java, cel care rezolvă eroarea ta curentă)
     public Controller(IRepository repo, boolean displayFlag) {
         this.repo = repo;
         this.displayFlag = displayFlag;

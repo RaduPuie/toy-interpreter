@@ -15,7 +15,6 @@ public record CloseRFileStmt(IExp exp) implements IStmt {
     public PrgState execute(PrgState state) throws MyException {
         IValue val = exp.eval(state.getSymTable());
 
-        // Verificăm și extragem valoarea corect
         if (!(val instanceof StringValue stringVal)) {
             throw new StatementException("File name must be string");
         }
