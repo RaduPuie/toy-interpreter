@@ -1,40 +1,51 @@
 package interpreter.controller;
-import interpreter.repository.IRepository;
+
+import interpreter.exceptions.MyException;
 import interpreter.model.PrgState;
 import interpreter.model.stmt.IStmt;
-import interpreter.exceptions.MyException;
-import interpreter.exceptions.StatementException;
+import interpreter.repository.IRepository;
 
 public class Controller {
-    private final IRepository repo;
-    private final boolean displayFlag;
+    private IRepository repo;
+    private boolean displayFlag;
 
+    // Constructorul 1 (pentru teste)
+    public Controller(IRepository repo) {
+        this.repo = repo;
+        this.displayFlag = false;
+    }
+
+    // Constructorul 2 (pentru Main.java, cel care rezolvă eroarea ta curentă)
     public Controller(IRepository repo, boolean displayFlag) {
         this.repo = repo;
         this.displayFlag = displayFlag;
     }
 
-    public PrgState oneStep(PrgState state) throws MyException {
-        var stack = state.getExeStack();
-        if (stack.isEmpty()) throw new StatementException("program state stack is empty");
-        IStmt crtStmt = stack.pop();
-        return crtStmt.execute(state);
+    public void setDisplayFlag(boolean displayFlag) {
+        this.displayFlag = displayFlag;
     }
 
-    private void display(PrgState prg) {
-        if (displayFlag) {
-            System.out.println(prg.toString());
-            System.out.println("--------------------------------------------------");
-        }
-    }
+    public void allStep() throws MyException {
+        PrgState prg = repo.getCrtPrg();
 
-    public void allStep() throws interpreter.exceptions.MyException {
-        interpreter.model.PrgState state = repo.getCrtPrg();
-        repo.logPrgStateExec(state);
+        try {
+            repo.logPrgStateExec(prg);
+            if (displayFlag) {
+                System.out.println(prg.toString());
+            }
 
-        while (!state.getExeStack().isEmpty()) {
-            oneStep(state);
-            repo.logPrgStateExec(state);
+            while (!prg.getExeStack().isEmpty()) {
+                IStmt crtStmt = prg.getExeStack().pop();
+                prg = crtStmt.execute(prg);
+                repo.logPrgStateExec(prg);
+
+                if (displayFlag) {
+                    System.out.println(prg.toString());
+                }
+            }
+        } catch (MyException e) {
+            System.out.println("Eroare de execuție: " + e.getMessage());
+            throw e;
         }
     }
 }
