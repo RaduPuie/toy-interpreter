@@ -6,10 +6,11 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.TreeMap;
 
 public class Repository implements IRepository {
     private final List<PrgState> states;
-    private final String logFilePath; // Fisierul in care scriem
+    private final String logFilePath;
 
     public Repository(PrgState prgState, String logFilePath) {
         this.states = new ArrayList<>();
@@ -33,6 +34,9 @@ public class Repository implements IRepository {
             logFile.println(state.getOut().toString());
             logFile.println("FileTable:");
             logFile.println(state.getFileTable().toString());
+            logFile.println("Heap:");
+            new TreeMap<>(state.getHeap().getContent())
+                    .forEach((address, value) -> logFile.println(address + " --> " + value));
             logFile.println("----------------------------------");
         } catch (IOException e) {
             throw new MyException("Error writing to log file: " + e.getMessage());
