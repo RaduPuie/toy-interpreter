@@ -3,7 +3,11 @@ package interpreter.controller;
 import interpreter.exceptions.MyException;
 import interpreter.model.PrgState;
 import interpreter.model.stmt.IStmt;
+import interpreter.model.value.IValue;
 import interpreter.repository.IRepository;
+
+import java.util.Map;
+import java.util.Set;
 
 public class Controller {
     private IRepository repo;
@@ -23,6 +27,12 @@ public class Controller {
         this.displayFlag = displayFlag;
     }
 
+    private void collectGarbage(PrgState prg) {
+        Set<Integer> roots = GarbageCollector.getAddrFromSymTable(prg.getSymTable().getContent().values());
+        Map<Integer, IValue> heap = prg.getHeap().getContent();
+        prg.getHeap().setContent(GarbageCollector.safeGarbageCollector(roots, heap));
+    }
+
     public void allStep() throws MyException {
         PrgState prg = repo.getCrtPrg();
 
@@ -35,6 +45,8 @@ public class Controller {
             while (!prg.getExeStack().isEmpty()) {
                 IStmt crtStmt = prg.getExeStack().pop();
                 prg = crtStmt.execute(prg);
+                repo.logPrgStateExec(prg);
+                collectGarbage(prg);
                 repo.logPrgStateExec(prg);
 
                 if (displayFlag) {
