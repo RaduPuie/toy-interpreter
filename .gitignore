@@ -1,0 +1,8 @@
+.gradle/
+build/
+app/build/
+log*.txt
+test_log*.txt
+app/log*.txt
+app/test_log*.txt
+out/
