@@ -22,7 +22,7 @@ public record ReadFileStmt(IExp exp, String varName) implements IStmt {
             throw new StatementException("Variable must be of type int: " + varName);
         }
 
-        IValue val = exp.eval(state.getSymTable());
+        IValue val = exp.eval(state.getSymTable(), state.getHeap());
 
         if (!(val instanceof StringValue stringVal)) {
             throw new StatementException("File name must be string");

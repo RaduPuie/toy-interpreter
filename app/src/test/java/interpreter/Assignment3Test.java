@@ -4,10 +4,11 @@ import interpreter.controller.Controller;
 import interpreter.exceptions.MyException;
 import interpreter.model.PrgState;
 import interpreter.model.adt.MyDictionary;
+import interpreter.model.adt.MyHeap;
 import interpreter.model.adt.MyList;
 import interpreter.model.adt.MyStack;
 import interpreter.model.exp.RelationalExp;
-import interpreter.model.exp.Relop; // NOU: Importul pentru enumerarea Relop
+import interpreter.model.exp.Relop;
 import interpreter.model.exp.ValueExp;
 import interpreter.model.exp.VarExp;
 import interpreter.model.stmt.*;
@@ -35,7 +36,7 @@ class Assignment3Test {
 
         MyDictionary<String, interpreter.model.value.IValue> symTable = new MyDictionary<>();
 
-        assertEquals(new BoolValue(true), exp.eval(symTable));
+        assertEquals(new BoolValue(true), exp.eval(symTable, new MyHeap()));
     }
 
     @Test
