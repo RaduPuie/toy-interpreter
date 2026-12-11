@@ -5,10 +5,11 @@ import interpreter.model.value.IValue;
 import interpreter.model.value.RefValue;
 import interpreter.exceptions.MyException;
 import interpreter.exceptions.StatementException;
+import java.util.Optional;
 
 public record WriteHeapStmt(String varName, IExp exp) implements IStmt {
     @Override
-    public PrgState execute(PrgState state) throws MyException {
+    public Optional<PrgState> execute(PrgState state) throws MyException {
         var symTable = state.getSymTable();
         var heap = state.getHeap();
         if (!symTable.isDefined(varName))
@@ -22,7 +23,7 @@ public record WriteHeapStmt(String varName, IExp exp) implements IStmt {
             throw new StatementException("wH: the type of " + exp + " (" + val.getType()
                     + ") does not match the location type of " + varName + " (" + locationType + ")");
         heap.update(address, val);
-        return state;
+        return Optional.empty();
     }
     @Override public String toString() { return "wH(" + varName + ", " + exp + ")"; }
 }

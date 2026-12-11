@@ -44,7 +44,7 @@ public class Controller {
 
             while (!prg.getExeStack().isEmpty()) {
                 IStmt crtStmt = prg.getExeStack().pop();
-                prg = crtStmt.execute(prg);
+                crtStmt.execute(prg);
                 repo.logPrgStateExec(prg);
                 collectGarbage(prg);
                 repo.logPrgStateExec(prg);

@@ -5,10 +5,11 @@ import interpreter.model.value.BoolValue;
 import interpreter.model.value.IValue;
 import interpreter.exceptions.MyException;
 import interpreter.exceptions.StatementException;
+import java.util.Optional;
 
 public record WhileStmt(IExp cond, IStmt body) implements IStmt {
     @Override
-    public PrgState execute(PrgState state) throws MyException {
+    public Optional<PrgState> execute(PrgState state) throws MyException {
         IValue val = cond.eval(state.getSymTable(), state.getHeap());
         if (!(val instanceof BoolValue(boolean b)))
             throw new StatementException("while: condition " + cond + " is not a boolean");
@@ -16,7 +17,7 @@ public record WhileStmt(IExp cond, IStmt body) implements IStmt {
             state.getExeStack().push(this);
             state.getExeStack().push(body);
         }
-        return state;
+        return Optional.empty();
     }
     @Override public String toString() { return "(while (" + cond + ") " + body + ")"; }
 }

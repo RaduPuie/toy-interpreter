@@ -29,8 +29,8 @@ class AssignStmtTest {
                 program
         );
 
-        state = varDecl.execute(state);
-        state = assign.execute(state);
+        varDecl.execute(state);
+        assign.execute(state);
 
         assertTrue(state.getSymTable().isDefined("v"));
         assertEquals(new IntValue(5), state.getSymTable().lookup("v"));
