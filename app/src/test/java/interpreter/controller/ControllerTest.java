@@ -17,7 +17,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class ControllerTest {
 
-    private static PrgState run(IStmt program) throws MyException {
+    private static PrgState run(IStmt program) throws MyException, InterruptedException {
         PrgState state = new PrgState(
                 new MyStack<>(),
                 new MyDictionary<>(),
@@ -34,7 +34,7 @@ class ControllerTest {
     }
 
     @Test
-    void example2PrintsEighteen() throws MyException {
+    void example2PrintsEighteen() throws MyException, InterruptedException {
         PrgState state = run(Examples.EX2);
         assertTrue(state.getExeStack().isEmpty());
         assertEquals(new IntValue(18), state.getOut().get(0));

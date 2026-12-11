@@ -107,6 +107,10 @@ public class Main {
         Controller ctr10 = new Controller(new Repository(prg10, "log10.txt"), true);
         menu.addCommand(new RunExampleCommand("10", "Run While Example (Ex 10)", ctr10));
 
+        PrgState prg11 = PrgState.of(Examples.EX11);
+        Controller ctr11 = new Controller(new Repository(prg11, "log11.txt"), true);
+        menu.addCommand(new RunExampleCommand("11", "Run Fork Example (Ex 11)", ctr11));
+
         menu.show();
     }
 }

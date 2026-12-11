@@ -27,7 +27,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class Assignment3Test {
 
     @Test
-    void testRelationalExpression() throws MyException {
+    void testRelationalExpression() throws MyException, InterruptedException {
         RelationalExp exp = new RelationalExp(
                 Relop.LESS,
                 new ValueExp(new IntValue(3)),
@@ -40,7 +40,7 @@ class Assignment3Test {
     }
 
     @Test
-    void testFileStatements() throws MyException {
+    void testFileStatements() throws MyException, InterruptedException {
         IStmt program = new CompStmt(new VarDeclStmt("varf", new StringType()),
                 new CompStmt(new AssignStmt("varf", new ValueExp(new StringValue("test.in"))),
                         new CompStmt(new OpenRFileStmt(new VarExp("varf")),

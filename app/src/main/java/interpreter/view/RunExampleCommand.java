@@ -1,5 +1,7 @@
 package interpreter.view;
 
+import interpreter.exceptions.MyException;
+
 public class RunExampleCommand extends Command {
     private final interpreter.controller.Controller ctr;
 
@@ -12,8 +14,8 @@ public class RunExampleCommand extends Command {
     public void execute() {
         try {
             ctr.allStep();
-        } catch (Exception e) {
-            System.out.println(e.getMessage());
+        } catch (MyException | InterruptedException e) {
+            System.out.println("Eroare de execuție: " + e.getMessage());
         }
     }
 }
