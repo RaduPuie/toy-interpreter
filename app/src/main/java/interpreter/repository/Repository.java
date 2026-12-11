@@ -26,6 +26,7 @@ public class Repository implements IRepository {
     @Override
     public void logPrgStateExec(PrgState state) throws MyException {
         try (PrintWriter logFile = new PrintWriter(new FileWriter(logFilePath, true))) {
+            logFile.println("Id: " + state.getId());
             logFile.println("ExeStack:");
             logFile.println(state.getExeStack().toString());
             logFile.println("SymTable:");

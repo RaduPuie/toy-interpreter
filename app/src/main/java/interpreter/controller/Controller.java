@@ -2,7 +2,6 @@ package interpreter.controller;
 
 import interpreter.exceptions.MyException;
 import interpreter.model.PrgState;
-import interpreter.model.stmt.IStmt;
 import interpreter.model.value.IValue;
 import interpreter.repository.IRepository;
 
@@ -43,8 +42,7 @@ public class Controller {
             }
 
             while (!prg.getExeStack().isEmpty()) {
-                IStmt crtStmt = prg.getExeStack().pop();
-                crtStmt.execute(prg);
+                prg.oneStep();
                 repo.logPrgStateExec(prg);
                 collectGarbage(prg);
                 repo.logPrgStateExec(prg);
