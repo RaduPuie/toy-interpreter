@@ -18,4 +18,15 @@ class MyDictionaryTest {
         IDictionary<String, Integer> dict = new MyDictionary<>();
         assertThrows(ADTException.class, () -> dict.lookup("missing"));
     }
+
+    @Test
+    void copyHasTheSameEntriesButIsIndependent() throws ADTException {
+        IDictionary<String, Integer> dict = new MyDictionary<>();
+        dict.put("v", 5);
+        IDictionary<String, Integer> copy = dict.copy();
+        assertNotSame(dict, copy);
+        assertEquals(5, copy.lookup("v"));
+        copy.update("v", 32);
+        assertEquals(5, dict.lookup("v"));
+    }
 }

@@ -9,25 +9,25 @@ public class MyHeap implements IHeap {
     private Map<Integer, IValue> map = new HashMap<>();
     private int nextFree = 1;
 
-    @Override public int allocate(IValue value) {
+    @Override public synchronized int allocate(IValue value) {
         int address = nextFree++;
         map.put(address, value);
         return address;
     }
 
-    @Override public IValue get(int address) throws ADTException {
+    @Override public synchronized IValue get(int address) throws ADTException {
         if (!isDefined(address)) throw new ADTException("address " + address + " is not in the heap");
         return map.get(address);
     }
 
-    @Override public void update(int address, IValue value) throws ADTException {
+    @Override public synchronized void update(int address, IValue value) throws ADTException {
         if (!isDefined(address)) throw new ADTException("address " + address + " is not in the heap");
         map.put(address, value);
     }
 
-    @Override public boolean isDefined(int address) { return map.containsKey(address); }
-    @Override public Map<Integer, IValue> getContent() { return Map.copyOf(map); }
-    @Override public void setContent(Map<Integer, IValue> content) { this.map = new HashMap<>(content); }
+    @Override public synchronized boolean isDefined(int address) { return map.containsKey(address); }
+    @Override public synchronized Map<Integer, IValue> getContent() { return Map.copyOf(map); }
+    @Override public synchronized void setContent(Map<Integer, IValue> content) { this.map = new HashMap<>(content); }
 
-    @Override public String toString() { return new TreeMap<>(map).toString(); }
+    @Override public synchronized String toString() { return new TreeMap<>(map).toString(); }
 }

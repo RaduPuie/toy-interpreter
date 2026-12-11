@@ -9,4 +9,5 @@ public interface IDictionary<K, V> {
     void update(K key, V value) throws ADTException;
     void remove(K key) throws interpreter.exceptions.ADTException;
     Map<K, V> getContent();
+    IDictionary<K, V> copy();
 }
