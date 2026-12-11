@@ -33,7 +33,7 @@ public class Controller {
     }
 
     public void allStep() throws MyException {
-        PrgState prg = repo.getCrtPrg();
+        PrgState prg = repo.getPrgList().get(0);
 
         try {
             repo.logPrgStateExec(prg);

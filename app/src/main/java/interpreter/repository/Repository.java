@@ -9,18 +9,23 @@ import java.util.List;
 import java.util.TreeMap;
 
 public class Repository implements IRepository {
-    private final List<PrgState> states;
+    private List<PrgState> prgList;
     private final String logFilePath;
 
     public Repository(PrgState prgState, String logFilePath) {
-        this.states = new ArrayList<>();
-        this.states.add(prgState);
+        this.prgList = new ArrayList<>();
+        this.prgList.add(prgState);
         this.logFilePath = logFilePath;
     }
 
     @Override
-    public PrgState getCrtPrg() {
-        return states.get(0);
+    public List<PrgState> getPrgList() {
+        return new ArrayList<>(prgList);
+    }
+
+    @Override
+    public void setPrgList(List<PrgState> prgList) {
+        this.prgList = new ArrayList<>(prgList);
     }
 
     @Override
